@@ -25,6 +25,9 @@ vim.opt.termguicolors = true
 -- Display line numbers
 vim.opt.number = true
 
+-- Keep cursor vertically centered
+vim.opt.scrolloff = 999
+
 -- Setup lazy.nvim and load the Rose Pine theme
 require("lazy").setup({
   spec = {
