@@ -28,7 +28,7 @@ vim.opt.number = true
 -- Keep cursor vertically centered
 vim.opt.scrolloff = 999
 
--- Setup lazy.nvim and load the Rose Pine theme
+-- Setup lazy.nvim and load plugins
 require("lazy").setup({
   spec = {
     -- Rose Pine Color Scheme
@@ -55,6 +55,48 @@ require("lazy").setup({
           },
         })
         vim.cmd("colorscheme rose-pine-moon")
+      end,
+    },
+
+    -- Plenary (Required dependency for Telescope and Neogit)
+    { "nvim-lua/plenary.nvim" },
+
+    -- Optional web devicons for Telescope UI
+    { "nvim-tree/nvim-web-devicons", opts = {} },
+
+    -- Telescope (with live_grep support)
+    {
+      "nvim-telescope/telescope.nvim",
+      tag = "0.1.8",
+      dependencies = { "nvim-lua/plenary.nvim" },
+      config = function()
+        local telescope = require("telescope")
+        telescope.setup({})
+
+        local builtin = require("telescope.builtin")
+        vim.keymap.set("n", "<leader>ff", builtin.find_files, { desc = "Telescope find files" })
+        vim.keymap.set("n", "<leader>fg", builtin.live_grep, { desc = "Telescope live grep" })
+        vim.keymap.set("n", "<leader>fb", builtin.buffers, { desc = "Telescope buffers" })
+        vim.keymap.set("n", "<leader>fh", builtin.help_tags, { desc = "Telescope help tags" })
+      end,
+    },
+
+    -- Diffview (Recommended for Neogit diff integration)
+    { "sindrets/diffview.nvim" },
+
+    -- Neogit
+    {
+      "NeogitOrg/neogit",
+      dependencies = {
+        "nvim-lua/plenary.nvim",
+        "sindrets/diffview.nvim",
+        "nvim-telescope/telescope.nvim",
+      },
+      config = function()
+        local neogit = require("neogit")
+        neogit.setup({})
+
+        vim.keymap.set("n", "<leader>gs", neogit.open, { desc = "Open Neogit status" })
       end,
     },
   },
